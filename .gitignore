@@ -31,3 +31,7 @@ build/
 flutter_naver_login.iml
 pubspec.lock
 .vscode
+
+# FVM Version Cache
+.fvm/
+.fvmrc
