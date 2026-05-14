@@ -63,7 +63,7 @@ environment:
 
 | 구분 | 내용 |
 |------|------|
-| **이 리포에서 할 일** | `pubspec.yaml`의 `sdk: ^3.7.2` → `sdk: ">=3.0.0 <4.0.0"` 로 변경 |
+| **이 리포에서 할 일** | ① `pubspec.yaml`의 `sdk: ^3.7.2` → `sdk: ">=3.0.0 <4.0.0"` 로 변경 ② **Reply already submitted** 수정: `FlutterNaverLoginPlugin.kt`의 `login()` 내부 `mOAuthLoginHandler.onSuccess()` 본문 비우기 (getCurrentAccount 호출 제거) |
 | **목적** | Flutter 3.19.6에서 이 포크를 쓸 수 있게 하기 |
 | **앱 쪽** | git 의존성 + 2.x API 적용 완료. 포크 수정 반영 후 `ref`만 맞추면 됨 |
 

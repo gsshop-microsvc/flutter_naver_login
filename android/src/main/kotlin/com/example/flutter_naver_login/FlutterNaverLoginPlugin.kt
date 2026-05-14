@@ -70,6 +70,29 @@ enum class FlutterPluginMethod {
     }
 }
 
+/** MethodChannel.Result wrapper that prevents "Reply already submitted" crashes by ignoring duplicate replies. */
+private class SingleUseResult(private val result: Result) : Result {
+    private var replied = false
+
+    override fun success(r: Any?) {
+        if (replied) return
+        replied = true
+        result.success(r)
+    }
+
+    override fun error(errorCode: String, errorMessage: String?, errorDetails: Any?) {
+        if (replied) return
+        replied = true
+        result.error(errorCode, errorMessage, errorDetails)
+    }
+
+    override fun notImplemented() {
+        if (replied) return
+        replied = true
+        result.notImplemented()
+    }
+}
+
 /** FlutterNaverLoginPlugin */
 class FlutterNaverLoginPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
 
@@ -344,7 +367,9 @@ class FlutterNaverLoginPlugin : FlutterPlugin, MethodCallHandler, ActivityAware 
         }
     }
 
-    private fun login(result: Result) {
+    private fun login(rawResult: Result) {
+        val result = SingleUseResult(rawResult)
+
         // SDK 초기화 상태 확인
         try {
             val state = NaverIdLoginSDK.getState()
